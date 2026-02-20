@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RasoiCloud | Restaurant & Inventory Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div>
+          <h1>RasoiCloud</h1>
+          <p>Cloud Control for Modern Indian Restaurants</p>
+        </div>
+        <nav class="side-nav">
+          <button class="nav-btn active" data-tab="dashboard">Main Section</button>
+          <button class="nav-btn" data-tab="inventory">Inventory</button>
+          <button class="nav-btn" data-tab="personalization">Personalization</button>
+        </nav>
+        <div class="pill-list">
+          <span class="pill">Multi-device Sync</span>
+          <span class="pill">15s Live Refresh</span>
+          <span class="pill">INR Billing</span>
+        </div>
+      </aside>
+
+      <main>
+        <header class="header-bar card">
+          <div>
+            <h2 id="restaurantNameDisplay">The Royal Tandoor</h2>
+            <p id="restaurantAddressDisplay">MG Road, Bengaluru, Karnataka</p>
+          </div>
+          <div class="header-right">
+            <div>
+              <strong>Live Status:</strong> <span class="status-dot"></span>
+              <span id="lastUpdated">Updating…</span>
+            </div>
+            <div>
+              <strong>Operating Mode:</strong>
+              <span id="businessMode">Dine-In + Delivery</span>
+            </div>
+          </div>
+        </header>
+
+        <section id="dashboard" class="tab-section active">
+          <div class="metrics-grid" id="metricsGrid"></div>
+
+          <div class="grid-two">
+            <article class="card">
+              <div class="card-title-row">
+                <h3>Zomato & Swiggy Live Orders</h3>
+                <span class="tag">Chef View</span>
+              </div>
+              <div id="deliveryOrders" class="list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-title-row">
+                <h3>Waiter Table Updates</h3>
+                <span class="tag amber">Dine-In</span>
+              </div>
+              <div id="tableOrders" class="list"></div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-title-row">
+              <h3>Operations Intelligence</h3>
+              <span class="tag green">Auto Insights</span>
+            </div>
+            <div class="insights-grid" id="insights"></div>
+          </article>
+        </section>
+
+        <section id="inventory" class="tab-section">
+          <div class="grid-two inventory-layout">
+            <article class="card">
+              <div class="card-title-row">
+                <h3>Today's Deliveries</h3>
+                <span class="tag">Supplier Log</span>
+              </div>
+              <form id="deliveryForm" class="inline-form">
+                <input required id="itemName" placeholder="Item (e.g., Basmati Rice)" />
+                <input required id="itemQty" type="number" min="1" placeholder="Qty (kg/l/unit)" />
+                <button type="submit">Add Delivery</button>
+              </form>
+              <div id="deliveryLog" class="list compact"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-title-row">
+                <h3>Stock Health & Forecast</h3>
+                <span class="tag red">Critical Watch</span>
+              </div>
+              <div id="stockHealth" class="list compact"></div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-title-row">
+              <h3>Owner Peace Dashboard</h3>
+              <span class="tag green">Tension Free</span>
+            </div>
+            <div class="owner-grid" id="ownerDashboard"></div>
+          </article>
+        </section>
+
+        <section id="personalization" class="tab-section">
+          <article class="card">
+            <div class="card-title-row">
+              <h3>Restaurant Personalization</h3>
+              <span class="tag">Brand + Menu Control</span>
+            </div>
+            <form id="personalizationForm" class="form-grid">
+              <label>
+                Restaurant Name
+                <input id="restaurantName" required />
+              </label>
+              <label>
+                Address
+                <input id="restaurantAddress" required />
+              </label>
+              <label>
+                Business Mode
+                <select id="modeSelector">
+                  <option>Dine-In + Delivery</option>
+                  <option>Dine-In Only</option>
+                  <option>Delivery Only</option>
+                  <option>Cloud Kitchen</option>
+                </select>
+              </label>
+              <button type="submit">Save Restaurant Settings</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <div class="card-title-row">
+              <h3>Menu & Price (INR)</h3>
+              <span class="tag amber">Live Price Update</span>
+            </div>
+            <form id="menuForm" class="inline-form">
+              <input id="menuItem" required placeholder="Menu Item" />
+              <input id="menuPrice" required type="number" min="1" placeholder="Price ₹" />
+              <button type="submit">Add/Update</button>
+            </form>
+            <div id="menuList" class="list compact"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
